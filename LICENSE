@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Pistachio
+Copyright (c) 2026 Frxctured
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---------------------------------------------------------------------------------
+Scope: this licence covers the work made for this project: the vfxmith plugin
+(skills, agents, commands, kit/, knowledge/, library/ cards, the VoidRend example), the catalogue files and this repository's documentation.
+It does NOT cover the open-source pack (the separate release download), the effects
+shown in gallery/, or the Roblox asset ids those effects reference: those belong to
+their creators and keep their creators' terms. See THIRD_PARTY.md.
