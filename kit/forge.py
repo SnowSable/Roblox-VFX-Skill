@@ -80,6 +80,9 @@ def run():
             p.add_argument("--vault")
         return p
 
+    sys.path.insert(0, str(KIT / "cinema"))
+    import director
+    director.install(sub)
     import focused
     focused.install(sub)
     p = sub("refine")
@@ -97,7 +100,10 @@ def run():
     p.add_argument("--limit", type=int, default=8)
     sub("status",False).add_argument("--vault")
     sub("refresh",False).add_argument("--vault")
-    sub("doctor", False).add_argument("--vault")
+    p = sub("doctor", False)
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--vault")
+    scope.add_argument("--standalone", action="store_true", help="Check the skill without a vault")
     p = sub("fetch", True, True)
     p.add_argument("id")
     p = sub("save", False)
@@ -196,13 +202,23 @@ def run():
     replication_cli.install(sub)
     a = parser.parse_args()
     cmd = a.action
+    if cmd in ("cinema", "animation"):
+        return director.run(a)
     if getattr(a,"replication",False):
         if cmd=="optimise" and any("vault" in l for l in read(a.source)["layers"]):
             a.catalog=catalog(a)
         return replication_cli.run(a)
     if cmd=="status":
         from components import check
-        root=vault.location(a.vault)
+        try:
+            root=vault.location(a.vault)
+        except FileNotFoundError:
+            if a.vault or os.getenv("VFX_VAULT"):
+                raise
+            from components import RELEASE
+            print(json.dumps(dict(status="standalone",version=RELEASE,
+                message="VFX Vault is separate. Run doctor --standalone or set VFX_VAULT."), indent=2))
+            return
         data=check(root)
         print(json.dumps(dict(root=str(root),**data),indent=2))
         if data["status"]!="paired": raise SystemExit(1)
@@ -229,7 +245,11 @@ def run():
         elif cmd == "fetch":
             data = vault_ops.fetch(catalog(a), a.id, a.out)
         else:
-            data = vault_ops.doctor(a.vault)
+            if a.standalone:
+                from standalone import verify
+                data = verify()
+            else:
+                data = vault_ops.doctor(a.vault)
         print(json.dumps(data, indent=2))
         if data.get("errors"):
             raise SystemExit(1)
@@ -246,7 +266,7 @@ def run():
             try:
                 paired = vault.location(a.vault)
             except FileNotFoundError:
-                if a.vault:
+                if a.vault or os.getenv("VFX_VAULT"):
                     raise
                 paired = None
             matches = []
@@ -254,7 +274,7 @@ def run():
                 status = components.check(paired)
                 if status["status"] != "paired":
                     print("Vault release", status, file=sys.stderr)
-                if query:
+                elif query:
                     matches = components.find(paired, query, 5)
             spec = compose(a, temp, read)
             if matches:
@@ -553,7 +573,7 @@ def run():
         if a.movie:
             subprocess.run(
                 [
-                    "ffmpeg",
+                    analysis.ffmpeg_binary(),
                     "-v",
                     "error",
                     "-framerate",
@@ -576,4 +596,7 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    try:
+        run()
+    except FileNotFoundError as error:
+        raise SystemExit(str(error)) from None

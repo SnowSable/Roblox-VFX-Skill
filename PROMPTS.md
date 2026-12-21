@@ -25,3 +25,12 @@ Paste a request after `$kyronixstudiosvfx`. Attach footage, artwork or a model w
 > /optimise Compare all five profiles, preserve the attack warning and remove secondary layers first. Tell me which checks ran in Studio.
 
 > Save the approved effect to VFX Vault with its model, design, Blender scene, particles, preview and usage notes.
+
+## Cinematic requests
+
+- /storyboard Plan a Varco domain reveal with one wide shot that proves the floor and sky have changed.
+- /cutscene /ultimate /both Turn Hellwake into a dramatic attack. Build tension with cathedral ambience. Cut to silence before release, then follow the beam into contact.
+- /animate /r6 Give my caster a heavy guard break. Keep both feet planted.
+- /cinematicfix Preserve the release frame. Move only the close-up and fix the weapon grip.
+
+See [Cinematics](knowledge/cinematics.md) for editable briefs and playback.

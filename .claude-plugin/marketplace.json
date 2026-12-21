@@ -1,12 +1,16 @@
 {
   "name": "kyronixstudiosvfx",
-  "owner": { "name": "Frxctured" },
-  "metadata": { "description": "Roblox VFX library, knowledge and build loop for Claude Code." },
+  "owner": {
+    "name": "Frxctured"
+  },
+  "metadata": {
+    "description": "Roblox VFX library, knowledge and build loop for Claude Code."
+  },
   "plugins": [
     {
       "name": "kyronixstudiosvfx",
       "source": "./",
-      "description": "Make Roblox VFX from a description or a video, using a library of real open-source effects."
+      "description": "Build Roblox effects, cutscenes and R6/R15 animation with optional VFX Vault integration."
     }
   ]
 }

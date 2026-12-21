@@ -13,7 +13,7 @@ For creation, improvement, reference matching or vault lookup read the package r
 
 `ROOT` = two folders above this skill's base directory (`${CLAUDE_PLUGIN_ROOT}`); quote it (spaces).
 
-KyronixStudiosVFX 1.0.0-alpha8 is a thin, optional kit (`ROOT/START.md`): an effect clock with an exact freeze and a
+The legacy KyronixStudiosVFX sketch kit is a thin, optional kit (`ROOT/START.md`): an effect clock with an exact freeze and a
 posable R15 dummy, textures drawn in code, a short texture list and pro effects as read-only references. The
 design is the builder's own, except in replicate mode, where the reference is the target.
 

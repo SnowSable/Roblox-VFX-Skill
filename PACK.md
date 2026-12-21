@@ -1,11 +1,11 @@
 # The pack: what is in it
 
-Download: the release archive **Roblox VFX open-source pack** ([release `pack-v1`](https://github.com/Frxctured/roblox-vfxmith/releases/tag/pack-v1), 462 MB unpacked). Agents and scripts get it with `python3 kit/scripts/get_pack.py` (downloads, checks the SHA-256 and unpacks; `--link <folder>` uses a copy you already have). Folder layout is the original collection's (by the month the files were shared). Full per-file list: `pack_manifest.csv` (path, size, status, number of effects found, VFX Forge use, notes).
+Upstream history only. Use the paired vault for the reviewed files. The release archive **Roblox VFX open-source pack** ([release `pack-v1`](https://github.com/Frxctured/roblox-vfxmith/releases/tag/pack-v1), 462 MB unpacked). Agents and scripts get it with `python3 kit/scripts/get_pack.py` (downloads, checks the SHA-256 and unpacks; `--link <folder>` uses a copy you already have). Folder layout is the original collection's (by the month the files were shared). Full per-file list: `pack_manifest.csv` (path, size, status, number of effects found, VFX Forge use, notes).
 
 | | Files |
 |---|---|
-| Included as shared | 572 |
-| Included after cleanup (`SECURITY.md`) | 4 |
+| Included as shared | 568 |
+| Included after cleanup (`SECURITY.md`) | 8 |
 | Left out: byte-identical duplicates | 16 |
 | Left out: not open source | 6 |
 
@@ -14,15 +14,24 @@ By type: .rbxm 359, .rbxl 119, .png 85, .blend 8, .obj 3, .luau 1, .rbxmx 1.
 The Roblox files hold about 1,900 distinct effects (emitter/beam/trail groups); `catalog/effects.csv` lists them with tags and layer counts, and `gallery/effects/` shows 75 of them frame by frame; `library/cards/` describes about 1,200 layer by layer (`kit/scripts/rbxcut.py --id <card id> --studio` cuts any of them, scripts removed, into Studio to watch).
 
 ## How to use the files safely
-- Open a `.rbxm` by dragging it into Studio (or Model > Import), a `.rbxl` with File > Open. Do not press Play in a place you have not checked; read `SECURITY.md` first.
+- Import script-free cuts from the paired library. Keep source places and plugins closed.
 - Most effects are driven by attributes on the emitters (`EmitCount`, `EmitDelay`, `EmitDuration`): call `emitter:Emit(emitter:GetAttribute("EmitCount"))` after `EmitDelay`. The full conventions (also VFX Forge's) are in `knowledge/os-conventions.md`.
 - Texture ids in the effects are other people's uploads: see `THIRD_PARTY.md`.
 
-## Cleaned
+## Offline copies in the paired vault
+
+| Offline source | Change | Visual exports |
+|---|---|---:|
+| Ranked.rbxl | Removed proxy, fetch command, webhook, region lookup and network-dependent game code | 89 |
+| BloodifyPlugin.rbxmx | Removed plugin entry, executable preferences and remote mesh creation | 0 |
+| chrono.rbxm | Removed release checker and replication code | 0 |
+| some back normal combat stuff.rbxl | Removed remote HD Admin loader and networked gameplay handlers | 6 |
+| Testing_ServerNote_in_desc.rbxl | Removed spell downloads and networked game services | 88 |
+
+## Earlier cleanup
 
 | File | What changed |
 |---|---|
-| 190 OS (Oct 2024-Mar 2026)/Ranked.rbxl | Discord webhook token removed from ServerStorage/Modules/Utility (the game posted messages to its author's Discord); full game: has admin commands, ip-api.com server-location lookup and an unused web proxy module |
 | 2026 OS Jan-April (part 2)/ToolboxMeshes.rbxm | junk removed: 2 copies of the old Roblox chat script hidden inside GravityBallShockwave meshes |
 | Older OS (2025 and older)/November 2023/ANINE FX.rbxl | backdoor neutralised: hidden Script "Fix" (Workspace/Model/R15/LowerTorso/RightHipRigAttachment/OriginalPosition) that required two remote modules |
 | Older OS (2025 and older)/November 2023/VFX__trash_fireball_1_month_and_1_week_progression.rbxl | plugin-virus markers neutralised: 3 hidden Scripts (Fix, LoadCharacter, Welding) running _G.AC = getfenv() |
@@ -97,10 +106,8 @@ The Roblox files hold about 1,900 distinct effects (emitter/beam/trail groups); 
 
 | File | Note |
 |---|---|
-| 2026 OS Jan-April (part 2)/BloodifyPlugin.rbxmx | a Studio plugin (plugins get full Studio access; it only loadstrings its own settings script) |
 | 2026 OS Jan-April (part 2)/GreatswordAnimPack(CREATION).rbxm | renamed for Windows (original name: GreatswordAnimPack(CREATION?).rbxm) |
 | 2026 OS Jan-April (part 2)/PacketPlus.rbxm | PackageLink with AutoUpdate on (Studio may pull newer versions published by the package owner) |
-| Older OS (2025 and older)/November 2023/some back normal combat stuff.rbxl | contains HD Admin: its loader runs require(3239236979) (the official HD Admin module, remote code that updates itself) |
 
 ## Duplicates left out
 

@@ -1,10 +1,8 @@
-
-
 ## Active KyronixStudiosVFX production workflow
 
 For creation, improvement, reference matching or vault lookup read the package root SKILL.md first and use kit/forge.py. It takes video, images or text, reads the local Obsidian VFX Vault, builds in Blender and exports a client ModuleScript kit. Choose standard, arena or mythic from the reference and brief. The legacy text below is for optional native sketches and library tools only. Production uses the current root instructions in place of any legacy routing or replica confirmation step.
 
-# KyronixStudiosVFX 1.0.0-alpha8: a thin, optional kit for Roblox VFX
+# Optional native Roblox sketch tools
 
 You have Roblox Studio through the Studio MCP and your own judgement. That is the real toolset. This folder only
 adds a few helpers that save time. Use any of them, change them, or ignore them all. The effect is yours to design.

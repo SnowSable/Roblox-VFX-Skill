@@ -527,7 +527,14 @@ function R.play(s, origin, o)
 	Playing[h] = true
 	local paused = false
     local seen = {}
-    function h.pause() paused = true end
+    function h.pause()
+        paused = true
+        if o.clock then
+            for _,item in ipairs(folder:GetDescendants()) do
+                if item:IsA("ParticleEmitter") then item.TimeScale=0 end
+            end
+        end
+    end
     function h.resume() paused = false end
     function h.time()
 		return clock
@@ -754,7 +761,8 @@ function R.play(s, origin, o)
 				p.CFrame = cf
 				local x = row.fx
 				if l.kind == "particles" then
-					if not row.fired then
+                    if o.clock then x.TimeScale = math.clamp(o.particleRate and o.particleRate() or 1,0,1) end
+                    if not row.fired then
 						row.fired = true
 						x:Emit(quality < 2 and s.weapon and math.max(1, math.floor(l.count * 0.6)) or l.count)
 						if o.freezeAt then
@@ -805,7 +813,18 @@ function R.play(s, origin, o)
 			end
 			frames += 1
 			worst = math.max(worst, dt)
-			clock += dt * (o.speed or 1)
+			local previous = clock
+            if o.clock then
+                local success, value = pcall(o.clock)
+                if not success or type(value) ~= "number" or value ~= value then
+                    h.stop()
+                    return
+                end
+                clock = math.max(clock, value)
+                dt = clock - previous
+            else
+                clock += dt * (o.speed or 1)
+            end
 			if clock >= s.duration then
 				h.stop()
 				return

@@ -1,15 +1,25 @@
 ---
 name: kyronixstudiosvfx
-description: KyronixStudiosVFX. Design, build, refine and test Roblox effects from briefs, images or clips. Use Blender for custom 3D motion, local Obsidian VFX Vault for asset research, and client Luau for playback.
+description: KyronixStudiosVFX. Design, build, refine and test Roblox effects, cutscenes and R6/R15 animations from briefs, images or clips. Use Blender for custom 3D motion, local Obsidian VFX Vault for asset research, and client Luau for playback.
 ---
 
-# KyronixStudiosVFX production · 3.2.0
+# KyronixStudiosVFX production · 4.0.1
+
+Run kit/forge.py status first. With a paired release, use the local library. In standalone mode run doctor --standalone, use text or supplied media and local designs, and use build --offline for designs without vault references. Ordinary animation exports work independently. When a request needs a specific vault effect, explain the separate Desktop VFX Vault requirement. Never substitute a download. Keep generated files and review footage outside the skill.
+
+For /cutscene, /ultimate, /awakening, /finisher, /intro, /bossintro, /summon, /domain, /story, /storyboard, /cinematicreplicate, /cinematicfix, /choreography, /animate, /animationmatch, /animationfix or /personality, use [the cinema guide](knowledge/cinematics.md) in the selected package. Choose /r6, /r15 or /both. Direct the camera only when explicitly requested or making a cutscene. Keep ordinary VFX camera-free. Use the paired Cinematics collection, inspect timing and contacts, then verify the delivered movie and mix.
 
 For portals and world changes read [the portal and world transition guide](knowledge/domain-burst.md) and the paired Varco note. When an environment erupts from an opening, use the burst transition. Check hand clearance, outward motion, floor crossing and sky timing separately. Keep a gradual fade when requested.
 
 
-For /study, /replicate, /exact, /inspired, /particles, /weapon, /compare, /fix and /optimise follow [the reference guide](knowledge/replication.md). For video matching, keep the camera under player control and review the full environment, including behind and below the player.
+For /study, /replicate, /exact, /inspired, /particles, /weapon, /compare, /fix and /optimise follow [the reference guide](knowledge/replication.md). For ordinary VFX video matching, keep the camera under player control and review the full environment, including behind and below the player.
 
+
+## Offline VFX references
+
+Use the **Roblox model** link on a library card or run `forge.py fetch ID --out NEW_FOLDER`. Keep raw places and plugins closed. The paired vault has five offline reference copies and 183 linked visual exports. Use `doctor` to check the files against the reviewed hashes. Never replace a missing copy with an upstream download.
+
+For local playback, select a script-free import in Studio Edit mode and run [PreviewSelection.luau](kit/PreviewSelection.luau) from the Command Bar. It previews layers near the camera and removes temporary objects after 12 seconds. Select a smaller group for models with over 160 layers. The helper approximates missing endpoints and movement. Original game triggers, timing driven by game scripts and asset permissions are separate.
 
 ## Focused shots and vault handoff
 

@@ -1,4 +1,6 @@
-# KyronixStudiosVFX 3.2.0
+# KyronixStudiosVFX 4.0.1
+
+The public skill and the separate VFX Vault can be installed independently. Run `python -I kit/forge.py doctor --standalone` to test the skill alone.
 
 Use `python -I kit/forge.py status` for a quick check and `python -I kit/forge.py doctor` for full model and asset validation. Use `refresh` to regenerate the Visual library, Catalog/Originals.json and Components.json from local originals. Save refreshes these files for paired libraries. When source timestamps change the search falls back to reading designs until the next refresh.
 

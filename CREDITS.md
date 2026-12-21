@@ -13,3 +13,7 @@ Many files carry no name. If something here is yours, open an issue to have it c
 MIT for this project's work ([`LICENSE`](LICENSE) has the scope). The pack's files and the effects in the library and
 gallery keep their creators' terms; VFX Forge's emit module is VFX-DL ([`LICENSES/VFX-DL.txt`](LICENSES/VFX-DL.txt)).
 Details: [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+## Film and motion
+
+The optional scene adapter targets make-cutscene and make-anim by fwjelaa (FWJ STUDIOS). Those packages are separate. The R6 animation tools under kit/cinema/xyzin are by Xyzin, used under the [MIT license](kit/cinema/xyzin/LICENSE).

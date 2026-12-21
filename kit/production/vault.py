@@ -83,6 +83,9 @@ def index(root, out):
                 files.append(file)
             elif path:
                 warnings.append(f.relative_to(root).as_posix() + " -> " + path)
+        # Check linked cinematic kits but do not treat sequencer tracks as particle presets.
+        if files and all(p.is_relative_to(root / "Assets" / "Cinematics") for p in files):
+            continue
         files = [p for p in files if p.is_relative_to(root / "Roblox Files")]
         if not files:
             warnings.append(f.relative_to(root).as_posix())

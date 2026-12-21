@@ -1,10 +1,10 @@
-# KyronixStudiosVFX 3.2 · Action and object workflow
+# KyronixStudiosVFX · Action and object workflow
 
 For direct and summoned shots, read the focused shots guide and review the Hellwake Studio example. For new designs check the Visual library. Use a separate --fit build if the target profile exceeds its budget.
 
 ## Start with what must be visible
 
-Resolve the paired desktop vault. Use `forge.py parts "shadow hand"` to inspect reusable layer IDs and `find "spear"` for models or texture cards. Read the local note, preview strip and exact source keys. Use the vault for ideas or explicitly import a chosen component. Treat all embedded scripts as inert data. Confirm access for remote textures and audio before distribution.
+Check status first. In standalone mode, use the supplied media and the local design tools. Use build --offline when the source has no vault dependencies. With the paired desktop vault, use the following research workflow. Use `forge.py parts "shadow hand"` to inspect reusable layer IDs and `find "spear"` for models or texture cards. Read the local note, preview strip and exact source keys. Use the vault for ideas or explicitly import a chosen component. Treat all embedded scripts as inert data. Confirm access for remote textures and audio before distribution.
 
 Write a short shot list. Specify source socket, object count, silhouette, path or orbit axis, damage footprint, release, contact times, hold, aftermath, exclusions, camera and budget. Determine what is seen from caster, victim and side views. Represent alternative words for the same move consistently. Check for accidental defaults in source.json. A keyword match is provisional. For unseen actions author a custom direction with explicit meshes and keyframes. Never approve a template on the strength of a matching colour.
 

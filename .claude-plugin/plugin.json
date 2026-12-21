@@ -1,7 +1,7 @@
 {
   "name": "kyronixstudiosvfx",
-  "version": "1.0.0-alpha8",
-  "description": "KyronixStudiosVFX. A thin, optional kit for making Roblox VFX with your own judgement: one effect clock with an exact freeze and a posable R15 dummy, textures drawn in code, a short texture list, 1,927 open-source pro effects as read-only references, and a replicate mode that copies a given reference effect.",
+  "version": "4.0.1",
+  "description": "Build Roblox VFX, Blender cutscenes and R6/R15 animation. Add the separate VFX Vault for local reference search, reusable effects and scene templates.",
   "author": {
     "name": "Frxctured"
   },

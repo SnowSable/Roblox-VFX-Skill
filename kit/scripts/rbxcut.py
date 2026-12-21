@@ -21,7 +21,7 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rbxdump as rd  # noqa: E402
 
-DROP_CLASSES = {"Script", "LocalScript", "ModuleScript", "CoreScript", "Plugin"}
+DROP_CLASSES = {"Script", "LocalScript", "ModuleScript", "CoreScript", "Plugin", "PackageLink", "RemoteEvent", "RemoteFunction", "UnreliableRemoteEvent"}
 CONTENT_PROPS = {"Texture", "TextureId", "TextureID", "MeshId", "Image", "SoundId", "AnimationId", "ColorMap", "NormalMap",
                  "RoughnessMap", "MetalnessMap", "Graphic", "SkyboxBk", "SkyboxDn", "SkyboxFt", "SkyboxLf", "SkyboxRt",
                  "SkyboxUp", "SunTextureId", "MoonTextureId", "OverlayTextureId", "BaseTextureId", "PantsTemplate",
@@ -208,8 +208,15 @@ def from_catalog(eid):
     import json
     import get_pack
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    sys.path.insert(0, os.path.join(root, "kit", "production"))
+    from vault_paths import location
+    import offline_sources
+    protected = offline_sources.manifest()
     rec = None
-    with gzip.open(os.path.join(root, "catalog", "effects.jsonl.gz"), "rt", encoding="utf-8") as fh:
+    catalog = os.path.join(root, "catalog", "effects.jsonl.gz")
+    if not os.path.isfile(catalog):
+        catalog = location() / "Source Files/Catalog/effects.jsonl.gz"
+    with gzip.open(catalog, "rt", encoding="utf-8") as fh:
         for line in fh:
             e = json.loads(line)
             if e["id"] == eid:
@@ -217,6 +224,12 @@ def from_catalog(eid):
                 break
     if rec is None:
         sys.exit("no effect with id %s in catalog/effects.jsonl.gz" % eid)
+    for rel, values in protected["sources"].items():
+        if rel.endswith("/" + rec["file"]):
+            vault_root = location()
+            if not offline_sources.matches(vault_root, rel, values["sha256"]):
+                sys.exit("Offline source changed. Run doctor and restore the reviewed copy.")
+            return str(vault_root / rel), rec["ref"]
     pack = get_pack.find_pack()
     if not pack:
         sys.exit(get_pack.missing_text())

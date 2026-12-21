@@ -43,5 +43,5 @@ def location(root=None):
         if override and folder.is_dir() and next(folder.rglob("*.md"), None):
             return folder.resolve()
     raise FileNotFoundError(
-        f"Expected the VFX Vault folder on your Desktop ({options[0]}). Pass --vault or set VFX_VAULT for a different location."
+        f"VFX Vault not found at {options[0]}. The vault is separate. Pass --vault or set VFX_VAULT, or use doctor --standalone to check the skill alone."
     )

@@ -1,6 +1,6 @@
 # Rift Lance
 
-Use for directional ground attacks, rail shots, rifts with travelling crescents and charged linear attacks. Vary the beam with the user's design. Do not substitute a vertical pillar, generic central explosion or swirling orb. In the local vault see [[KyronixStudiosVFX Originals/Rift Lance]] for the recording, cast and alternate camera.
+Use for directional ground attacks, rail shots, rifts with travelling crescents and charged linear attacks. Vary the beam with the user's design. Do not substitute a vertical pillar, generic central explosion or swirling orb. In the local vault see the Rift Lance note under KyronixStudiosVFX Originals for the recording, cast and alternate camera.
 
 ## Impact revision
 

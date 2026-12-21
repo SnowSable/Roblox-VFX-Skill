@@ -3,7 +3,7 @@
 import json, re, copy
 from vault import location, norm
 
-RELEASE = "3.2.0"
+RELEASE = "4.0.1"
 
 
 def collection(root):

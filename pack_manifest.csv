@@ -73,7 +73,7 @@ path,size_kb,status,effects,forge,notes
 190 OS (Oct 2024-Mar 2026)/QuakePunch.rbxm,29,included,1,,
 190 OS (Oct 2024-Mar 2026)/Raime.blend,34672,included,,,
 190 OS (Oct 2024-Mar 2026)/RaimeKnight.rbxm,84,included,0,,
-190 OS (Oct 2024-Mar 2026)/Ranked.rbxl,5978,CLEANED,89,,"Discord webhook token removed from ServerStorage/Modules/Utility (the game posted messages to its author's Discord); full game: has admin commands, ip-api.com server-location lookup and an unused web proxy module"
+190 OS (Oct 2024-Mar 2026)/Ranked.rbxl,7778,CLEANED,89,,"Removed proxy, fetch command, webhook, region lookup and network-dependent game code"
 190 OS (Oct 2024-Mar 2026)/RedFidgetSpinnerwow.rbxm,58,included,1,,
 190 OS (Oct 2024-Mar 2026)/RedSpear (1).rbxm,8,duplicate,1,,byte-identical to 190 OS (Oct 2024-Mar 2026)/RedSpear.rbxm
 190 OS (Oct 2024-Mar 2026)/RedSpear.rbxm,8,included,0,,
@@ -200,7 +200,7 @@ path,size_kb,status,effects,forge,notes
 2026 OS Jan-April (part 2)/BeamTrails V2.rbxm,10,included,2,,
 2026 OS Jan-April (part 2)/BloodPools-Update2 (1).rbxm,5,duplicate,0,,byte-identical to 2026 OS Jan-April (part 2)/BloodPools-Update2.rbxm
 2026 OS Jan-April (part 2)/BloodPools-Update2.rbxm,5,included,0,,
-2026 OS Jan-April (part 2)/BloodifyPlugin.rbxmx,54,included,0,,a Studio plugin (plugins get full Studio access; it only loadstrings its own settings script)
+2026 OS Jan-April (part 2)/BloodifyPlugin.rbxmx,38,CLEANED,0,,"Removed plugin entry, executable preferences and remote mesh creation"
 2026 OS Jan-April (part 2)/Blue floor.rbxm,15,included,1,,
 2026 OS Jan-April (part 2)/ByCriForBakasVxDs.rbxm,35,included,0,,
 2026 OS Jan-April (part 2)/CamShakeModule.rbxm,4,included,0,,
@@ -269,7 +269,7 @@ path,size_kb,status,effects,forge,notes
 2026 OS Jan-April (part 2)/ball.rbxm,16,included,2,,
 2026 OS Jan-April (part 2)/blablabla9 (1).rbxm,2152,included,0,,
 2026 OS Jan-April (part 2)/charavfxhere.rbxm,149,included,2,authored with VFX Forge attributes (112 instances),
-2026 OS Jan-April (part 2)/chrono.rbxm,50,included,0,,
+2026 OS Jan-April (part 2)/chrono.rbxm,82,CLEANED,0,,Removed release checker and replication code
 2026 OS Jan-April (part 2)/chudstar.rbxm,4,included,1,,
 2026 OS Jan-April (part 2)/clouds.rbxm,5,included,1,,
 2026 OS Jan-April (part 2)/coolosgoldblue.rbxm,107,included,1,authored with VFX Forge attributes (6 instances),
@@ -393,7 +393,7 @@ Older OS (2025 and older)/November 2023/mesh slash.rbxl,50,included,1,,
 Older OS (2025 and older)/November 2023/mid_beast_crazy_cutting.rbxm,8,included,1,,
 Older OS (2025 and older)/November 2023/more_errything.rbxm,406,included,3,,
 Older OS (2025 and older)/November 2023/oldstuff doesnt work well.rbxl,2184,included,26,,
-Older OS (2025 and older)/November 2023/some back normal combat stuff.rbxl,283,included,5,,"contains HD Admin: its loader runs require(3239236979) (the official HD Admin module, remote code that updates itself)"
+Older OS (2025 and older)/November 2023/some back normal combat stuff.rbxl,457,CLEANED,6,,Removed remote HD Admin loader and networked gameplay handlers
 Older OS (2025 and older)/November 2023/steal flipbooks.rbxm,7,included,1,,
 Older OS (2025 and older)/November 2023/timestop slashes.rbxl,62,included,2,,
 Older OS (2025 and older)/November 2023/wind_cutter.rbxm,6,included,1,,
@@ -590,7 +590,7 @@ Older OS (2025 and older)/important (cool) rbx (Nov 2023)/OpenSourceCreditsToPih
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/Paw_Shot_-_Arklight_Studio_-_Version_1.1.rbxl,337,included,3,,
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/Pyronado.rbxl,130,included,2,,
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/SolidOrange_DemoFile.rbxl,169,included,2,,
-Older OS (2025 and older)/important (cool) rbx (Nov 2023)/Testing_ServerNote_in_desc.rbxl,3352,included,88,,
+Older OS (2025 and older)/important (cool) rbx (Nov 2023)/Testing_ServerNote_in_desc.rbxl,4355,CLEANED,88,,Removed spell downloads and networked game services
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/Water Baseplater.rbxl,39,included,2,,
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/WindBreathing.rbxl,587,included,3,,
 Older OS (2025 and older)/important (cool) rbx (Nov 2023)/bezier fire arrows.rbxl,101,included,2,,

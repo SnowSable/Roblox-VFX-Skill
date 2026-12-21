@@ -18,7 +18,24 @@ def box(coords, w, h):
     )
 
 
+def ffmpeg_binary():
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def probe(path):
+    import shutil
+    if not shutil.which("ffprobe"):
+        import imageio_ffmpeg
+        reader = imageio_ffmpeg.read_frames(str(path))
+        try:
+            meta = next(reader)
+            return (*meta["size"], meta["fps"], meta["duration"])
+        finally:
+            reader.close()
     cmd = [
         "ffprobe",
         "-v",
@@ -47,7 +64,7 @@ def scan(path, out=None, options=None):
     if not 0 <= start < end <= duration + 0.03:
         raise ValueError("window outside clip")
     cmd = [
-        "ffmpeg",
+        ffmpeg_binary(),
         "-v",
         "error",
         "-ss",
@@ -216,7 +233,7 @@ def scan(path, out=None, options=None):
         for j, i in enumerate(sorted(selection)):
             fr = subprocess.check_output(
                 [
-                    "ffmpeg",
+                    ffmpeg_binary(),
                     "-v",
                     "error",
                     "-ss",

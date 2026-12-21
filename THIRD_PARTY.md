@@ -1,18 +1,18 @@
 # Third-party content
 
-This repository has two kinds of content:
+The public skill contains code, documentation and reference metadata. The VFX Vault, source pack and gallery screenshots are distributed separately when available.
 
 | Part | Whose | Terms |
 |---|---|---|
-| `skills/`, `agents/`, `commands/`, `kit/`, `archive/`, `library/` (cards = our layout of the creators' values), `catalog/`, the docs | made for this project | MIT (`LICENSE`) |
-| The open-source pack (release download) | the creators of each file | as shared by them (see below) |
+| `skills/`, `agents/`, `commands/`, `kit/`, `archive/`, `library/` (cards = our layout of the creators' values), `catalog/`, the docs | project and upstream contributors | MIT (`LICENSE`) |
+| The open-source pack (separate upstream release) | the creators of each file | as shared by them (see below) |
 | `gallery/` images | screenshots of the pack's effects (effects/), thumbnails of public Roblox images (textures/) | the effects and images belong to their creators; shown for study and reference |
 
 ## The open-source pack
 The pack is a collection of open-source Roblox VFX, models and places that their creators shared publicly (mostly on
 Roblox VFX Discord servers and the Creator Store), gathered into one archive. Nothing in it was made by this project
 except the cleanup described in `SECURITY.md` and `PACK.md`. Where a file names its creator, the credit is listed in
-`README.md`. If you made something in it and want it credited differently or removed, open an issue.
+`CREDITS.md`. If you made something in it and want it credited differently or removed, open an issue.
 
 Files that were clearly **not** shared by their owners were left out: 5 files saved from live games with an exploit
 "SaveInstance" tool and a decompiler (their scripts carry the tool's banner), and one audio clip that appears to be taken
@@ -45,3 +45,5 @@ decision; for anything commercial, prefer your own uploads or assets whose creat
 `kit/examples/VoidRend/` is our own recreation of a reference video shared by a VFX artist on Discord
 ("Styl_VoidRend_v2"). The reference video and the comparison images/videos that contain its frames are **not**
 included; our spec, generators, meshes, textures, renders and review log are.
+
+[Xyzin R6 animation toolkit](kit/cinema/xyzin/LICENSE) · MIT · Copyright (c) 2026 Xyzin. The FWJ STUDIOS film-set adapter expects a separate local installation.

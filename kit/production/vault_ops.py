@@ -31,6 +31,9 @@ def doctor(folder=None):
         from library_index import issues
 
         errors.extend(issues(root))
+    if (root / "KyronixStudiosVFX Studio/release.json").exists():
+        import offline_sources
+        errors.extend(offline_sources.verify(root))
     indexed = {p for row in data["items"] for p in row["models"]}
     actual = {
         p.relative_to(root).as_posix()
@@ -81,6 +84,8 @@ def fetch(data, code, out):
         raise ValueError("missing local import model")
     if out.resolve().is_relative_to(root):
         raise ValueError("use a fresh output directory outside the vault")
+    import offline_sources
+    offline_sources.check_export(root, code, model)
     paths = [model]
     if row["kind"] == "Generated VFX":
         paths = [p for p in model.parent.rglob("*") if p.is_file()]

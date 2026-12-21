@@ -1,3 +1,15 @@
+# Offline reference update
+
+| Offline source | Change | Visual exports |
+|---|---|---:|
+| Ranked.rbxl | Removed proxy, fetch command, webhook, region lookup and network-dependent game code | 89 |
+| BloodifyPlugin.rbxmx | Removed plugin entry, executable preferences and remote mesh creation | 0 |
+| chrono.rbxm | Removed release checker and replication code | 0 |
+| some back normal combat stuff.rbxl | Removed remote HD Admin loader and networked gameplay handlers | 6 |
+| Testing_ServerNote_in_desc.rbxl | Removed spell downloads and networked game services | 88 |
+
+The paired vault uses these local copies. Network-dependent scripts are inert placeholders. Startup scripts are disabled. Visual objects and local study material remain. Use the separate script-free exports. Standard Roblox media references remain and may need asset permissions. The original upstream review below predates this update.
+
 # Security review of the pack
 
 Open-source Roblox packs often carry backdoors: scripts that hand control of your game to someone else. Every script in
@@ -23,13 +35,10 @@ Every hit was read by hand.
 |---|---|---|
 | `November 2023/ANINE FX.rbxl` | **Backdoor.** A Script named `Fix` hidden inside a rig (`Workspace/Model/R15/LowerTorso/RightHipRigAttachment/OriginalPosition/Fix`), disguised as "this script secures your game from exploiters", with ~300 blank lines pushing the code out of sight. It runs `require(3667797501)` and `require(3664252382)`: remote modules whose owner can change them at any time (typically admin/server control of your game) | **Cleaned**: Source replaced by a comment, script disabled |
 | `November 2023/VFX__trash_fireball_1_month_and_1_week_progression.rbxl` | **Plugin-virus markers.** 3 tiny Scripts (`Fix`, `LoadCharacter`, `Welding`) hidden in effect parts, each `_G.AC = getfenv()` with a fake "licence plates" comment: the mark a malicious Studio plugin leaves in models, a hook for other malicious code | **Cleaned** (same way) |
-| `190 OS/Ranked.rbxl` | A real Discord webhook token (the game posted messages to its author's Discord) | **Token removed** from the source; the full game also has admin commands, a server-location lookup (ip-api.com) and an unused web-proxy module |
 | `2026 OS Jan-April (part 2)/ToolboxMeshes.rbxm` | 2 copies of the old Roblox chat script stuffed inside "GravityBallShockwave" meshes (toolbox junk, no remote code) | **Cleaned** |
 | `2026 OS Mar-April/STARCORE MAIN.rbxl` | Obfuscated LocalScript hidden under `Workspace/Terrain/Clouds` (scrambled VM + `getfenv`), a Discord webhook, and every script decompiled from a live game | **Excluded** (see `PACK.md`) |
 | `Jingliu.rbxl`, `iso_textures.rbxl`, `Tap.rbxm`, `asfile.rbxm` | Saved from live games with an exploit SaveInstance tool | **Excluded** |
-| `November 2023/some back normal combat stuff.rbxl` | Contains HD Admin; its loader runs `require(3239236979)` (the genuine HD Admin module, still remote code that updates itself) | Kept, flagged |
 | `2026 OS Jan-April (part 2)/PacketPlus.rbxm` | A package link with AutoUpdate on | Kept, flagged |
-| `2026 OS Jan-April (part 2)/BloodifyPlugin.rbxmx` | A Studio plugin; its `loadstring` only runs its own settings script (normal), but plugins get full Studio access | Kept, flagged |
 
 Cleaning is lossless: `kit/scripts/rbxpatch.py` rewrites only the affected scripts' `Source` (and their
 Disabled flag) inside the binary file; every other instance and property is byte-identical, checked by decoding the
