@@ -4,7 +4,7 @@ Build Roblox effects from text, images or video. Browse the **VFX Vault** for ed
 
 ## Get started
 
-1. Put **VFX Vault** on your Desktop **VFX VAULT IS IN OUR DISCORD SERVER!!! (LINKED IN THE TOP RIGHT**. Open its **VFX** folder in Obsidian and start with **Getting started**.
+1. Put **VFX Vault** on your Desktop **VFX VAULT IS IN OUR DISCORD SERVER!!! (LINKED IN THE TOP RIGHT)**. Open its **VFX** folder in Obsidian and start with **Getting started**.
 2. Keep this folder together. Use Python 3.11+, Blender, FFmpeg and Roblox Studio. From this folder run the commands below.
 3. Ask Codex to use `$kyronixstudiosvfx` and describe what happens before, during and after the hit.
 
