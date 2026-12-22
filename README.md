@@ -1,5 +1,7 @@
 # KyronixStudiosVFX
 
+__**VAULT IS LOCATED IN THIS SERVER!!!! discord.gg/d7NnbrxTHP**__
+
 Build Roblox effects, cutscenes and R6/R15 animations from prompts, images and video. Use Blender for previews and Roblox Studio for in-game checks.
 
 **The VFX Vault is separate.** This checkout includes the skill, tools and reference metadata. The private vault, original models, movies, REAPER sessions and optional gallery screenshots stay outside Git.
